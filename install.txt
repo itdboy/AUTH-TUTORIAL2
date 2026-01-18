@@ -1,0 +1,31 @@
+path /AUTH-TUTORAL2
+npm init -y
+npm install express cookie-parser mailtrap bcryptjs dotenv jsonwebtoken mongoose crypto
+npm i nodemon -D 
+npm install dotenv
+npm i router-dom   
+
+npm i mailtrap
+
+cd .\frontend
+npm create vite@latest .
+
+npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p
+ 
+
+tailwind.config.js 
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+npm i react-router-dom
+npm i lucide-react
