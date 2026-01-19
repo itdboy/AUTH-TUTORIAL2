@@ -159,9 +159,17 @@ export const forgotPassword = async (req, res) => {
 };
 
 export const resetPassword = async (req, res) => {
+  console.log("Full request params:", req.params);
+  console.log("Full request body:", req.body);
+  console.log("Full request URL:", req.url);
+  
   const { token } = req.params;   
-  const { password } = req.body;
+  const { newPassword } = req.body;
 
+  console.log("Received reset token:", token);
+  console.log("New password received:", newPassword);
+
+  // Placeholder for actual password reset logic
   try {
     const user = await User.findOne({
       resetPasswordToken: token,
@@ -172,7 +180,7 @@ export const resetPassword = async (req, res) => {
         .status(400)
         .json({ success: false, message: "Invalid or expired reset token." });
     }   
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
     user.password = hashedPassword;
     user.resetPasswordToken = undefined;
     user.resetPasswordExpiresAt = undefined;

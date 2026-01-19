@@ -1,16 +1,30 @@
 import { motion } from "framer-motion";
 import Input from "../components/Input";
-import { User, Mail, Lock } from "lucide-react";
+import { User, Mail, Lock, Loader } from "lucide-react";
 import { useState } from "react";
 import PasswordStrengthMeter from "../components/PasswordStrengthMeter";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
 
 const SignUpPage = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  const handleSignup = (e) => {
+  const { signup, isLoading, error } = useAuthStore();
+
+  const handleSignup = async (e) => {
     e.preventDefault();
+  
+    try {
+      await signup(email, password, name);  
+      navigate("/verify-email");
+
+    } catch (error) {
+      console.error("Signup failed:", error);
+      
+    }
   };
 
   return (
@@ -53,7 +67,9 @@ const SignUpPage = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-
+          {error && (
+            <p className="text-red-500 text-sm text-center ">{error}</p>
+          )}
           <PasswordStrengthMeter password={password} />
 
           <motion.button
@@ -61,19 +77,23 @@ const SignUpPage = () => {
             whileTap={{ scale: 0.95 }}
             type="submit"
             className="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-semibold  py-2 px-4 rounded-lg shadow-md transition-colors duration-300"
+            disabled={isLoading}
           >
             Sign Up
           </motion.button>
         </form>
       </div>
       <div className="px-8 py-4 bg-gray-900 bg-opacity-50 flex justify-center">
-        <p className="text-gray-400">Already have an account? </p>
-        <a
-          href="/login"
-          className="ml-2 text-green-400 hover:text-green-500 font-semibold"
-        >
-          Log In
-        </a>
+        <p className="text-sm text-gray-400">
+          Already have an account?{" "}
+          <Link to="/login" className="text-emerald-400 hover:underline">
+            {isLoading ? (
+              <Loader className="text-green-400 hover:underline" />
+            ) : (
+              "Login"
+            )}
+          </Link>
+        </p>
       </div>
     </motion.div>
   );

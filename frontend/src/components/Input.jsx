@@ -6,7 +6,7 @@ const Input = ({ icon: Icon, ...props }) => {
       </div>
       <input
         {...props}
-        className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 bg-white bg-opacity-20 backdrop-filter backdrop-blur-md text-gray-900 placeholder-gray-500"
+        className="w-full pl-10 pr-3 py-2 bg-gray-800 bg-opacity-50 rounded-lg border border-gray-700 focus:border-green-500 focus:ring-2 focus:ring-green-500 text-white placeholder-gray-400 transition duration-200"
       />
     </div>
   );

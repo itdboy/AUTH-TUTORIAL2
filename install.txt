@@ -6,6 +6,7 @@ npm install dotenv
 npm i router-dom   
 
 npm i mailtrap
+npm i cors
 
 cd .\frontend
 npm create vite@latest .
@@ -29,3 +30,4 @@ export default {
 
 npm i react-router-dom
 npm i lucide-react
+npm i zustand

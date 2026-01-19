@@ -83,10 +83,10 @@ const PasswordStrengthMeter = ({ password }) => {
       </div>
 
       <div className="flex space-x-1">
-        {[...Array(5)].map((_, index) => (
+        {[...Array(4)].map((_, index) => (
           <div
             key={index}
-            className={`h-1 w-1/5 rounded-full transition-colors duration-300 ${
+            className={`h-1 w-1/4 rounded-full transition-colors duration-300 ${
               index < strength ? getStrengthColor(strength) : "bg-gray-200"
             }`}
           />
